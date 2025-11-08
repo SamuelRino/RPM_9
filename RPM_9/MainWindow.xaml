@@ -1,0 +1,76 @@
+﻿<Window x:Class="RPM_9.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RPM_9"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="25"/>
+            <RowDefinition Height="1.7*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.ColumnSpan="4">
+            <MenuItem x:Name="btn_Info" Header="Информация" Click="btn_Info_Click" />
+            <MenuItem x:Name="btn_Exit" Header="Выход" Click="btn_Exit_Click"/>
+        </Menu>
+
+        <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" Content="Первый массив"/>
+        <Label Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" HorizontalAlignment="Center" Content="Второй массив"/>
+
+        <ListBox x:Name="lbox_mas1" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" FontFamily="Courier New"/>
+        <ListBox x:Name="lbox_mas2" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" FontFamily="Courier New"/>
+
+        <GroupBox Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Header="Работа с Массивами">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Label Content="Массив" Grid.Column="0"/>
+                <ComboBox x:Name="cb_Mas" Grid.Row="1" Grid.Column="0" Margin="3">
+                    <ComboBoxItem  Content="Первый"/>
+                    <ComboBoxItem  Content="Второй"/>
+                </ComboBox>
+
+                <Label Content="Значение" Grid.Column="1"/>
+                <TextBox x:Name="tb_Value" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="3" VerticalContentAlignment="Center" PreviewTextInput="PreviewTextInput_InputTB" PreviewKeyDown="PreviewKeyDown_InputTB"/>
+
+                <Grid Grid.ColumnSpan="3" Grid.Row="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="btn_Add" Margin="5" Content="Добавить" Click="btn_Add_Click"/>
+                    <Button x:Name="btn_Remove" Grid.Column="1" Margin="5" Content="Удалить" Click="btn_Remove_Click" />
+                </Grid>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Grid.Row="3" Grid.Column="3" Header="Задание">
+            <Grid Margin="10,40,10,40">
+                <Button x:Name="btn_Output" Content="Вывести" Click="btn_Output_Click" />
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
